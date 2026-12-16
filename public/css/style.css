@@ -1,0 +1,106 @@
+/* Boggle en ligne — identité graphique : plateau bleu nuit, dés de lettres crème, accent orange */
+:root {
+    --plateau: #1d3557;
+    --plateau-clair: #2b4a75;
+    --de: #f6efdc;
+    --encre: #1b1b1b;
+    --accent: #e76f51;
+    --vert: #2a9d8f;
+    --rouge: #c0392b;
+    --rayon: 12px;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+    color: var(--encre);
+    background: radial-gradient(circle at top, var(--plateau-clair), var(--plateau));
+}
+main { flex: 1; width: min(1000px, 92%); margin: 2rem auto; }
+a { color: var(--accent); }
+
+/* --- Bandeau et logo en dés --- */
+.bandeau {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+    padding: 1rem 4%;
+    background: rgba(0, 0, 0, .25);
+}
+.logo { display: flex; gap: .3rem; text-decoration: none; }
+.de {
+    display: inline-grid; place-items: center;
+    width: 2.6rem; height: 2.6rem;
+    background: var(--de); color: var(--plateau);
+    font-weight: 800; font-size: 1.5rem;
+    border-radius: 8px;
+    box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .18), 0 3px 6px rgba(0, 0, 0, .35);
+}
+.logo .de:nth-child(odd) { transform: rotate(-4deg); }
+.logo .de:nth-child(even) { transform: rotate(3deg); }
+.menu { display: flex; align-items: center; gap: 1rem; color: var(--de); }
+.menu form { margin: 0; }
+
+/* --- Accueil --- */
+.accueil { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: center; }
+.presentation { color: var(--de); }
+.presentation h1 { font-size: 2rem; margin-top: 0; }
+.grille {
+    display: grid; grid-template-columns: repeat(4, 3.6rem); gap: .5rem;
+    width: max-content; margin-top: 1.5rem; padding: 1rem;
+    background: rgba(0, 0, 0, .3); border-radius: var(--rayon);
+}
+.grille .de { width: 3.6rem; height: 3.6rem; font-size: 1.8rem; }
+
+/* --- Cartes et formulaires --- */
+.carte {
+    background: #fff; border-radius: var(--rayon);
+    padding: 1.8rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .35);
+}
+.carte h1, .carte h2 { margin-top: 0; color: var(--plateau); }
+.carte-etroite { max-width: 480px; margin: 0 auto; }
+label { display: block; font-weight: 600; margin: .9rem 0 .3rem; }
+input[type=email], input[type=password], input[type=text] {
+    width: 100%; padding: .7rem; font-size: 1rem;
+    border: 2px solid #ccd; border-radius: 8px;
+}
+input:focus { outline: none; border-color: var(--accent); }
+.case { display: flex; gap: .5rem; align-items: flex-start; font-weight: normal; }
+.aide { font-size: .85rem; color: #555; margin: .3rem 0 0; }
+
+/* --- Boutons --- */
+.bouton {
+    display: inline-block; margin-top: 1.2rem; padding: .75rem 1.4rem;
+    background: var(--accent); color: #fff; border: 0; border-radius: 8px;
+    font-size: 1rem; font-weight: 700; text-decoration: none; cursor: pointer;
+}
+.bouton:hover { filter: brightness(1.08); }
+.bouton-secondaire { background: var(--plateau); }
+.bouton-lien { background: none; border: 0; color: var(--de); text-decoration: underline; cursor: pointer; font-size: 1rem; }
+
+/* --- Messages --- */
+.message { padding: .8rem 1rem; border-radius: 8px; background: var(--de); font-weight: 600; }
+.message-succes { background: #d8f3ec; color: #14532d; }
+.message-erreur { background: #fde2df; color: var(--rouge); }
+
+.pied { text-align: center; padding: 1rem; color: rgba(246, 239, 220, .7); font-size: .85rem; }
+
+/* --- Petits écrans --- */
+@media (max-width: 760px) {
+    .accueil { grid-template-columns: 1fr; }
+    .grille { grid-template-columns: repeat(4, 2.8rem); }
+    .grille .de { width: 2.8rem; height: 2.8rem; font-size: 1.4rem; }
+}
+
+
+
+/* --- Page 2 : tableau des parties --- */
+.tableau { width: 100%; border-collapse: collapse; margin-top: 1.5rem; }
+.tableau caption { text-align: left; font-weight: 700; color: #1d3557; margin-bottom: .5rem; }
+.tableau th, .tableau td { padding: .6rem; border-bottom: 1px solid #dde; text-align: left; }
+.tableau th { background: #f6efdc; }
+
+/* --- Page provisoire --- */
+.grille-attente { margin: 1.5rem auto; background: #1d3557; }
+.grille-attente .de { opacity: .6; }
